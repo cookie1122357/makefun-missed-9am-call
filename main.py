@@ -8,10 +8,12 @@ LIMIT = 120
 
 
 def main():
-    assert 1 <= len(LINE) <= LIMIT and "\n" not in LINE
+    line = LINE.strip()
+    words = len(line.split())
+    assert 1 <= len(line) <= LIMIT and "\n" not in line and words >= 5
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE)
+        f.write(line)
 
 
 if __name__ == "__main__":
